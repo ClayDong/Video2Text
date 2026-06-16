@@ -1,0 +1,48 @@
+# ══════════════════════════════════════════════════════════════════════════
+# Bili-Fei 配置文件示例
+# ══════════════════════════════════════════════════════════════════════════
+# 请复制此文件为 config.yaml 并根据需要修改
+# cp config/config.example.yaml config/config.yaml
+# ══════════════════════════════════════════════════════════════════════════
+
+download:
+  quality: best
+  with_danmaku: false
+  with_subtitle: false
+  max_connections: 8
+  retry_times: 5
+  timeout: 120
+  proxy: null
+
+transcribe:
+  # 转录模式说明：
+  #   local  - 本地 Whisper（免费，但需要 torch 和 GPU）
+  #   groq   - Groq API（推荐！速度快、不需要 torch）
+  #   openai - OpenAI API
+  mode: groq
+  language: zh
+  # Whisper 模型：tiny, base, small, medium, large, large-v3, large-v3-turbo
+  model: "large-v3-turbo"
+  whisper_model_path: null
+  temperature: 0.0
+  crop_duration: 600
+
+feishu:
+  # 这些值会从环境变量 FEISHU_APP_ID 和 FEISHU_APP_SECRET 读取
+  app_id: ""
+  app_secret: ""
+  folder_token: ""
+  timeout: 30
+  retry_times: 3
+  rate_limit: 10
+
+system:
+  debug: false
+  log_level: INFO
+  output_dir: output
+  log_dir: logs
+  temp_dir: temp
+  clean_temp: true
+  max_retries: 5
+  retry_delay: 5
+

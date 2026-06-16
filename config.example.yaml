@@ -1,0 +1,26 @@
+# Bili-fei 项目配置文件
+# 复制此文件为 config.yaml 并填写实际配置
+
+[bilibili]
+video_urls = [
+    "https://www.bilibili.com/video/BV1xx1111111",
+]
+
+[audio]
+format = "mp3"
+sample_rate = 16000
+
+[transcription]
+model = "faster-whisper/large-v3"
+language = "zh"
+local_only = true
+
+[feishu]
+app_id = ""
+app_secret = ""
+folder_token = ""
+
+[output]
+base_dir = "./output"
+audio_dir = "audio"
+transcript_dir = "transcripts"

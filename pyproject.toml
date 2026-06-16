@@ -1,0 +1,69 @@
+﻿[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bili-fei"
+version = "1.0.0"
+description = "B站视频转飞书文档 + 语音转写 Web 服务"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["bilibili", "feishu", "transcription", "whisper", "video"]
+
+authors = [
+    {name = "ClayDong", email = ""},
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "yt-dlp>=2024.0.0",
+    "ffmpeg-python>=0.2.0",
+    "groq>=1.0.0",
+    "feishu-sdk>=1.0.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.23.0",
+    "python-multipart>=0.0.6",
+    "pyngrok>=7.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+local = [
+    "faster-whisper>=1.0.0",
+    "ctranslate2>=4.0.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ClayDong/Video2Text"
+Repository = "https://github.com/ClayDong/Video2Text.git"
+Issues = "https://github.com/ClayDong/Video2Text/issues"
+
+[project.scripts]
+bili-fei = "bili2fei.main:main"
+bili-fei-web = "web_service:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

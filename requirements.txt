@@ -1,0 +1,30 @@
+# Bili-fei requirements.txt
+
+# 核心依赖
+yt-dlp>=2024.0.0
+ffmpeg-python>=0.2.0
+
+# API 转录（推荐 - 不需要 torch）
+groq>=1.0.0
+
+# 本地转录（可选 - 需要 torch 环境正常）
+# openai-whisper>=20231117
+# faster-whisper>=0.10.0
+
+# 飞书API
+feishu-sdk>=1.0.0
+requests>=2.31.0
+
+# 工具库
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# Web 服务
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart>=0.0.6
+pyngrok>=7.0.0
+
+# 测试
+pytest>=7.4.0
+pytest-asyncio>=0.21.0

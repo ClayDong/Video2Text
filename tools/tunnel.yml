@@ -1,0 +1,7 @@
+﻿tunnel: transcribe
+credentials-file: .transcribe-tunnel.json
+
+ingress:
+  - hostname: transcribe.example.com
+    service: http://localhost:9000
+  - service: http_status:404

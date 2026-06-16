@@ -1,0 +1,31 @@
+﻿project:
+  name: "Bili-fei"
+  type: "python"
+  version: "1.0.0"
+threshold:
+  level: "error"
+paths:
+  source: "."
+  test: "tests"
+checks:
+  - name: "print_vs_logging"
+    enabled: true
+    options:
+      pattern: "^\s*print\("
+      exclude_pattern: "if __name__"
+      message: "生产代码应使用 logging 而非 print"
+  - name: "bare_except"
+    enabled: true
+    options:
+      pattern: "except\s*:"
+      message: "禁止裸 except"
+  - name: "todo_fixme"
+    enabled: true
+    options:
+      pattern: "(?i)(TODO|FIXME|HACK|XXX)"
+      message: "代码中不允许遗留未跟踪的 TODO/FIXME"
+  - name: "empty_catch"
+    enabled: true
+    options:
+      pattern: "except\s*:\s*\n\s*pass"
+      message: "禁止空的 except: pass"
